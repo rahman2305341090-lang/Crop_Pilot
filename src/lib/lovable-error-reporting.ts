@@ -13,18 +13,23 @@ type LovableEvents = {
   ) => void;
 };
 
+type LovableRuntimeErrorPayload = {
+  message: string;
+  stack?: string;
+  filename?: string;
+};
+
 declare global {
   interface Window {
     __lovableEvents?: LovableEvents;
-    __lovableReportRuntimeError?: (payload: {
-      message: string;
-      stack?: string;
-      filename?: string;
-    }) => void;
+    __lovableReportRuntimeError?: (payload: LovableRuntimeErrorPayload) => void;
   }
 }
 
-export function reportLovableError(error: unknown, context: Record<string, unknown> = {}) {
+export function reportLovableError(
+  error: unknown,
+  context: Record<string, unknown> = {},
+): void {
   if (typeof window === "undefined") return;
   window.__lovableEvents?.captureException?.(
     error,
