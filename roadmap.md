@@ -1,8 +1,16 @@
 - [x] Redesign home page with agricultural imagery, interactive sample scan, workflow, and roles.
 - [x] Verify home page interactions and mobile layout.
+- [x] Implement Zod input validation for login, registration, and role-specific fields (`src/lib/auth-schemas.ts`) with unit tests.
+- [x] Build role-guarded Farmer, Extension Officer, and Admin workspaces with DB-backed role assignment (`user_roles`).
 - [x] Build admin-only registration list with search and role filters.
 - [x] Verify permission tests and signed-out protection.
 - [x] Verify the signed-in admin dashboard and registration search with the designated admin account.
 - [x] Grant admin to the requested verified account.
 - [x] Expand admin overview and user detail views using existing registration data.
 - [x] Verify admin filters, detail views, and mobile layout while signed in.
+- [x] Configure npm runtime, AI Studio local mock fallback, and Vercel (`nitro` preset + fail-closed env checks) deployment readiness.
+- [ ] Integrate Open-Meteo local weather forecast and farm profile context.
+- [ ] Build soil & climate crop recommendation form (N, P, K, pH, temperature, humidity, rainfall) with input validation.
+- [ ] Integrate ONNX leaf disease screening (rice, potato, tomato) with image validation and <60% confidence officer referral.
+- [ ] Build farmer case sharing, history view, and extension officer case inbox/reply workflow.
+- [ ] Add admin activity log for leaf scans, crop recommendations, and officer replies.
