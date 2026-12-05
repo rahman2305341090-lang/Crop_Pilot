@@ -36,7 +36,11 @@ export function primaryRole(roles: AppRole[]): AppRole {
   return "farmer";
 }
 
-const optText = (max: number) => z.string().trim().max(max, { message: `Must be under ${max} characters` });
+const optText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max, { message: `Must be under ${max} characters` });
 
 export const registerSchema = z
   .object({
@@ -56,12 +60,24 @@ export const registerSchema = z
   })
   .superRefine((d, ctx) => {
     if (d.password !== d.confirmPassword)
-      ctx.addIssue({ code: "custom", message: "Passwords do not match", path: ["confirmPassword"] });
+      ctx.addIssue({
+        code: "custom",
+        message: "Passwords do not match",
+        path: ["confirmPassword"],
+      });
     if (d.role === "farmer" && d.location.length < 2)
-      ctx.addIssue({ code: "custom", message: "Enter your farm location (district/upazila)", path: ["location"] });
+      ctx.addIssue({
+        code: "custom",
+        message: "Enter your farm location (district/upazila)",
+        path: ["location"],
+      });
     if (d.role === "officer") {
       if (d.organization.length < 2)
-        ctx.addIssue({ code: "custom", message: "Enter your organization", path: ["organization"] });
+        ctx.addIssue({
+          code: "custom",
+          message: "Enter your organization",
+          path: ["organization"],
+        });
       if (d.designation.length < 2)
         ctx.addIssue({ code: "custom", message: "Enter your designation", path: ["designation"] });
     }

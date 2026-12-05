@@ -6,7 +6,8 @@ export function assertAdminAccess(isAdmin: boolean | null, error: unknown) {
 }
 
 export function registrationRecord(user: User, roles: AppRole[]) {
-  const text = (key: string) => typeof user.user_metadata[key] === "string" ? user.user_metadata[key] as string : "";
+  const text = (key: string) =>
+    typeof user.user_metadata[key] === "string" ? (user.user_metadata[key] as string) : "";
   return {
     id: user.id,
     email: user.email ?? "",
